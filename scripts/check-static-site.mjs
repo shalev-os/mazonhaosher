@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 
@@ -65,11 +66,11 @@ if ((toolbar.match(/<AppearanceSelect\s*\/>/g) || []).length !== 1 || !appearanc
   failures.push('The display selector must be mounted once inside the initially closed menu.');
 }
 
-const palette = readFileSync(join(root, 'src/atelier.css'), 'utf8').split('/* Shared Osher dark chrome')[1] || '';
+const palette = readFileSync(join(root, 'src/atelier.css'), 'utf8').split('/* Warm bakery dark palette')[1] || '';
 for (const entry of [
-  '--atelier-cream: #111827', '--atelier-dark-surface: #1c2638', '--atelier-dark-menu: #172032',
-  '--atelier-ink: #edf1fa', '--atelier-muted: #b9c5dc', '--atelier-wine: #a5b8ff',
-  '--atelier-dark-line: #42506a', '--atelier-dark-line-strong: #61718f',
+  '--atelier-cream: #24191d', '--atelier-dark-surface: #35262d', '--atelier-dark-menu: #2e2026',
+  '--atelier-ink: #fbefe6', '--atelier-muted: #dec2bc', '--atelier-wine: #eab4c4',
+  '--atelier-dark-line: #6c4e5a', '--atelier-dark-line-strong: #9f7485',
   '--atelier-order-accent: #f1bac7', '--atelier-dark-action: #71364c',
 ]) if (!palette.includes(entry + ';')) failures.push('Unexpected dark appearance token: ' + entry);
 
@@ -88,6 +89,7 @@ if (!html.includes('<meta name="theme-color" content="#faf6ee" />')) {
 
 const appliedTheme = {};
 const appearanceDataset = {};
+const bootstrap = html.match(/<script data-appearance-bootstrap>([\s\S]+?)<\/script>/)?.[1];
 let systemDark = false;
 globalThis.window = { matchMedia: () => ({ matches: systemDark }) };
 globalThis.document = {
@@ -98,12 +100,24 @@ globalThis.document = {
 };
 try {
   for (const [preference, system, theme, color] of [
-    ['dark', false, 'dark', '#111827'],
+    ['dark', false, 'dark', '#24191d'],
     ['light', true, 'light', '#faf6ee'],
-    ['system', true, 'dark', '#111827'],
+    ['system', true, 'dark', '#24191d'],
     ['system', false, 'light', '#faf6ee'],
   ]) {
     systemDark = system;
+    if (bootstrap) {
+      runInNewContext(bootstrap, {
+        document: globalThis.document,
+        localStorage: { getItem: () => preference },
+        matchMedia: globalThis.window.matchMedia,
+      });
+      if (appearanceDataset.theme !== theme ||
+          appliedTheme['meta[name="color-scheme"]content'] !== theme ||
+          appliedTheme['meta[name="theme-color"]content'] !== color) {
+        failures.push('Incorrect early browser theme for ' + preference + '/' + system);
+      }
+    } else failures.push('Missing early browser theme bootstrap.');
     applyAppearance(preference);
     if (appearanceDataset.theme !== theme ||
         appliedTheme['meta[name="color-scheme"]content'] !== theme ||
