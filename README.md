@@ -27,4 +27,4 @@ Vite writes the static files to `dist/`. Serve that directory through IIS or ano
 
 Edit the public components in `src/components/` and images in `src/assets/`. WhatsApp links are defined in `TopToolbar.tsx`, `Hero.tsx`, `FloatingCTA.tsx`, and `ProductGallery.tsx`.
 
-The site uses Hebrew with right-to-left layout and a consistent light appearance throughout. It does not read or store a visitor theme preference. Changes to the repository are reviewed and built before production deployment.
+The site remains Hebrew and right-to-left, with its original light appearance as the default. An optional appearance control selects light, dark, or system settings; only that preference is kept in local browser storage. Changes to the repository are reviewed and built before production deployment.
