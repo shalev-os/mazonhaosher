@@ -691,3 +691,12 @@
 .a11y-hide-images svg:not([class*="lucide"]) {
   opacity: 0.05 !important;
 }
+
+/* Square off circular interactive controls only. Keep hit areas, decorative
+   dots/seals, badge counts, and gallery frames outside controls unchanged. */
+:root :is(button, a[href], input, [role="button"], [role="switch"], [role="radio"], [role="slider"]).rounded-full,
+:root [role="switch"].rounded-full > .rounded-full,
+:root .atelier-product-trigger :is(.atelier-original-window, .atelier-product-zoom),
+:root .atelier-appearance {
+  border-radius: 8px;
+}
