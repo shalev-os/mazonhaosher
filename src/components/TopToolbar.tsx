@@ -56,7 +56,7 @@ export default function TopToolbar() {
             <MessageCircle size={17} aria-hidden="true" />
             <span className="sm:hidden">לתיאום הזמנה</span><span className="hidden sm:inline">נדבר על משהו מתוק</span>
           </a>
-          <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "סגירת התפריט" : "פתיחת התפריט"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="atelier-header-menu inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#632c40] transition-colors hover:bg-[#632c40]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#632c40]">
+          <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "סגירת התפריט" : "פתיחת התפריט"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="atelier-header-menu inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#632c40] transition-colors hover:bg-[#632c40]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#632c40]">
             {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
