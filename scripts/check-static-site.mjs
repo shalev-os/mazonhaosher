@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 
-import { normalizeAppearance, resolveAppearance, storedAppearance } from '../src/appearance.ts';
+import { applyAppearance, normalizeAppearance, resolveAppearance, storedAppearance } from '../src/appearance.ts';
 
 const root = process.cwd();
 const failures = [];
@@ -80,6 +80,40 @@ if (normalizeAppearance(null) !== 'light' || normalizeAppearance('unknown') !== 
     storedAppearance(() => 'dark') !== 'dark' || storedAppearance(() => 'system') !== 'system' ||
     storedAppearance(() => { throw new Error('restricted storage'); }) !== 'light') {
   failures.push('Appearance default, preference parsing, or system mode is incorrect.');
+}
+
+if (!html.includes('<meta name="theme-color" content="#faf6ee" />')) {
+  failures.push('The initial light browser theme color changed.');
+}
+
+const appliedTheme = {};
+const appearanceDataset = {};
+let systemDark = false;
+globalThis.window = { matchMedia: () => ({ matches: systemDark }) };
+globalThis.document = {
+  documentElement: { dataset: appearanceDataset },
+  querySelector: selector => ({
+    setAttribute: (attribute, value) => { appliedTheme[selector + attribute] = value; },
+  }),
+};
+try {
+  for (const [preference, system, theme, color] of [
+    ['dark', false, 'dark', '#111827'],
+    ['light', true, 'light', '#faf6ee'],
+    ['system', true, 'dark', '#111827'],
+    ['system', false, 'light', '#faf6ee'],
+  ]) {
+    systemDark = system;
+    applyAppearance(preference);
+    if (appearanceDataset.theme !== theme ||
+        appliedTheme['meta[name="color-scheme"]content'] !== theme ||
+        appliedTheme['meta[name="theme-color"]content'] !== color) {
+      failures.push('Incorrect browser theme for ' + preference + '/' + system);
+    }
+  }
+} finally {
+  delete globalThis.window;
+  delete globalThis.document;
 }
 
 if (failures.length) {
