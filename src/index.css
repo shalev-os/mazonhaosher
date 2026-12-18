@@ -700,3 +700,9 @@
 :root .atelier-appearance {
   border-radius: 8px;
 }
+
+/* Eight pixels would still make a 16px radio key circular. */
+:root :is([role="radio"], [role="slider"]).rounded-full,
+:root [role="switch"].rounded-full > .rounded-full {
+  border-radius: 4px;
+}
