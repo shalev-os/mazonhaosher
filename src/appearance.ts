@@ -22,5 +22,5 @@ export function applyAppearance(value: Appearance): void {
   const dark = resolveAppearance(value, window.matchMedia(DARK_QUERY).matches) === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", dark ? "dark" : "light");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#201a18" : "#faf6ee");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111827" : "#faf6ee");
 }
