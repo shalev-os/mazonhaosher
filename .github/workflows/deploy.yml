@@ -37,6 +37,7 @@ jobs:
       - name: Build and validate site
         run: |
           set -euo pipefail
+          python3 -B -m unittest discover -s ops/artifact-deployment -p 'test_*.py'
           node scripts/check-static-site.mjs
           npx --no-install tsc --noEmit --project tsconfig.app.json
           npm run test --if-present
