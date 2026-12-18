@@ -56,13 +56,22 @@ export default function TopToolbar() {
             <MessageCircle size={17} aria-hidden="true" />
             <span className="sm:hidden">לתיאום הזמנה</span><span className="hidden sm:inline">נדבר על משהו מתוק</span>
           </a>
-          <AppearanceSelect />
-          <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "סגירת התפריט" : "פתיחת התפריט"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="atelier-header-menu inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#632c40] transition-colors hover:bg-[#632c40]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#632c40] lg:hidden">
+          <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "סגירת התפריט" : "פתיחת התפריט"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="atelier-header-menu inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#632c40] transition-colors hover:bg-[#632c40]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#632c40]">
             {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>
-      {menuOpen && <nav id="mobile-navigation" aria-label="ניווט במובייל" className="absolute inset-x-0 top-full border-b border-[#302b27]/10 bg-[#faf6ee] shadow-[0_18px_25px_rgba(48,43,39,.08)] lg:hidden"><div className="atelier-container flex flex-col py-4">{navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="border-b border-[#302b27]/10 py-4 text-base font-medium text-[#302b27] last:border-0 hover:text-[#632c40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#632c40]">{item.label}</a>)}</div></nav>}
+      <nav id="mobile-navigation" aria-label="תפריט והגדרות תצוגה" hidden={!menuOpen} className="absolute inset-x-0 top-full border-b border-[#302b27]/10 bg-[#faf6ee] shadow-[0_18px_25px_rgba(48,43,39,.08)] lg:inset-x-auto lg:left-4 lg:w-64">
+        <div className="atelier-container flex flex-col py-4">
+          <div className="flex flex-col lg:hidden">
+            {navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="border-b border-[#302b27]/10 py-4 text-base font-medium text-[#302b27] last:border-0 hover:text-[#632c40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#632c40]">{item.label}</a>)}
+          </div>
+          <div className="flex items-center justify-between gap-3 py-3">
+            <span className="text-sm font-medium">מצב תצוגה</span>
+            <AppearanceSelect />
+          </div>
+        </div>
+      </nav>
     </header>
   );
 }

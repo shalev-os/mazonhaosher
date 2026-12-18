@@ -59,6 +59,20 @@ for (const path of files) {
   }
 }
 
+const toolbar = readFileSync(join(root, 'src/components/TopToolbar.tsx'), 'utf8');
+const appearanceMenu = toolbar.match(/<nav id="mobile-navigation"[^>]*hidden=\{!menuOpen\}[^>]*>([\s\S]*?)<\/nav>/);
+if ((toolbar.match(/<AppearanceSelect\s*\/>/g) || []).length !== 1 || !appearanceMenu?.[1].includes('<AppearanceSelect />')) {
+  failures.push('The display selector must be mounted once inside the initially closed menu.');
+}
+
+const palette = readFileSync(join(root, 'src/atelier.css'), 'utf8').split('/* Shared Osher dark chrome')[1] || '';
+for (const entry of [
+  '--atelier-cream: #111827', '--atelier-dark-surface: #1c2638', '--atelier-dark-menu: #172032',
+  '--atelier-ink: #edf1fa', '--atelier-muted: #b9c5dc', '--atelier-wine: #a5b8ff',
+  '--atelier-dark-line: #42506a', '--atelier-dark-line-strong: #61718f',
+  '--atelier-order-accent: #f1bac7', '--atelier-dark-action: #71364c',
+]) if (!palette.includes(entry + ';')) failures.push('Unexpected dark appearance token: ' + entry);
+
 // Appearance remains opt-in, survives restricted storage, and follows the device only when selected.
 if (normalizeAppearance(null) !== 'light' || normalizeAppearance('unknown') !== 'light' ||
     resolveAppearance('light', true) !== 'light' || resolveAppearance('dark', false) !== 'dark' ||
