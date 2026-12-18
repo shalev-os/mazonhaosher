@@ -279,10 +279,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 }
 [data-theme="dark"] #mobile-navigation { background-color: var(--atelier-dark-menu); }
 [data-theme="dark"] .atelier-header-brandline { border-color: var(--atelier-dark-line); }
-[data-theme="dark"] .atelier-header-logo {
-  background: #faf6ee;
-  border-radius: 8px;
-  padding: 3px;
+/* The brand artwork already has alpha transparency. Only light mode uses a footer plaque. */
+[data-theme="dark"] .atelier-footer-logo {
+  background-color: transparent;
 }
 [data-theme="dark"] .atelier-header-tagline { color: var(--atelier-muted); }
 [data-theme="dark"] .atelier-header-order { color: var(--atelier-order-accent); border-color: var(--atelier-order-accent); }
