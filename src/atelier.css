@@ -237,38 +237,39 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
   .atelier-header .atelier-header-order span { display: none; }
 }
 
-/* Shared Osher dark chrome; the bakery light palette and product artwork stay unchanged. */
+/* Warm bakery dark palette; the light palette and original artwork stay unchanged. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: 220.909 39.286% 10.980%;
-  --foreground: 221.538 56.522% 95.490%;
-  --card: 218.571 33.333% 16.471%;
-  --card-foreground: 221.538 56.522% 95.490%;
-  --popover: 220 36.986% 14.314%;
-  --popover-foreground: 221.538 56.522% 95.490%;
-  --primary: 227.333 100% 82.353%;
-  --primary-foreground: 220.909 39.286% 10.980%;
-  --secondary: 218.571 33.333% 16.471%;
-  --secondary-foreground: 221.538 56.522% 95.490%;
-  --muted: 220 36.986% 14.314%;
-  --muted-foreground: 219.429 33.333% 79.412%;
-  --accent: 227.333 100% 82.353%;
-  --accent-foreground: 220.909 39.286% 10.980%;
+  background-color: #24191d;
+  --background: 338.182 18.033% 11.961%;
+  --foreground: 25.714 72.414% 94.314%;
+  --card: 332.000 16.484% 17.843%;
+  --card-foreground: 25.714 72.414% 94.314%;
+  --popover: 334.286 17.949% 15.294%;
+  --popover-foreground: 25.714 72.414% 94.314%;
+  --primary: 342.222 56.250% 81.176%;
+  --primary-foreground: 338.182 18.033% 11.961%;
+  --secondary: 332.000 16.484% 17.843%;
+  --secondary-foreground: 25.714 72.414% 94.314%;
+  --muted: 334.286 17.949% 15.294%;
+  --muted-foreground: 10.588 34.000% 80.392%;
+  --accent: 342.222 56.250% 81.176%;
+  --accent-foreground: 338.182 18.033% 11.961%;
   --destructive: 3 72% 70%;
   --destructive-foreground: 0 25% 11%;
-  --border: 219 23.256% 33.725%;
-  --input: 219.130 19.167% 47.059%;
-  --ring: 227.333 100% 82.353%;
-  --atelier-cream: #111827;
-  --atelier-ink: #edf1fa;
-  --atelier-wine: #a5b8ff;
-  --atelier-sage: #172032;
-  --atelier-muted: #b9c5dc;
-  --atelier-dark-line: #42506a;
-  --atelier-dark-line-strong: #61718f;
-  --atelier-dark-menu: #172032;
+  --border: 336.000 16.129% 36.471%;
+  --input: 336.279 18.298% 53.922%;
+  --ring: 342.222 56.250% 81.176%;
+  --atelier-cream: #24191d;
+  --atelier-ink: #fbefe6;
+  --atelier-wine: #eab4c4;
+  --atelier-sage: #2e2026;
+  --atelier-muted: #dec2bc;
+  --atelier-dark-line: #6c4e5a;
+  --atelier-dark-line-strong: #9f7485;
+  --atelier-dark-menu: #2e2026;
   --atelier-order-accent: #f1bac7;
-  --atelier-dark-surface: #1c2638;
+  --atelier-dark-surface: #35262d;
   --atelier-dark-action: #71364c;
 }
 [data-theme="dark"] .atelier-header,
@@ -279,10 +280,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 }
 [data-theme="dark"] #mobile-navigation { background-color: var(--atelier-dark-menu); }
 [data-theme="dark"] .atelier-header-brandline { border-color: var(--atelier-dark-line); }
-[data-theme="dark"] .atelier-header-logo {
-  background: #faf6ee;
-  border-radius: 8px;
-  padding: 3px;
+/* The brand artwork already has alpha transparency. Only light mode uses a footer plaque. */
+[data-theme="dark"] .atelier-footer-logo {
+  background-color: transparent;
 }
 [data-theme="dark"] .atelier-header-tagline { color: var(--atelier-muted); }
 [data-theme="dark"] .atelier-header-order { color: var(--atelier-order-accent); border-color: var(--atelier-order-accent); }

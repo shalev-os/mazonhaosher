@@ -7,7 +7,7 @@ const LuxuryFooter = forwardRef<HTMLElement>((_, ref) => (
     <div className="atelier-container py-14 sm:py-20">
       <div className="grid gap-10 border-b border-white/15 pb-12 md:grid-cols-[1.3fr_.7fr_1fr] md:gap-12">
         <div>
-          <a href="#main-content" aria-label="מזון האושר — חזרה לראש העמוד" className="inline-flex rounded-xl bg-[#faf6ee] px-4 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7dfc9]"><img src={logo} alt="לוגו מזון האושר" loading="lazy" decoding="async" className="h-20 w-40 object-contain" /></a>
+          <a href="#main-content" aria-label="מזון האושר — חזרה לראש העמוד" className="atelier-footer-logo inline-flex rounded-xl bg-[#faf6ee] px-4 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7dfc9]"><img src={logo} alt="לוגו מזון האושר" loading="lazy" decoding="async" className="h-20 w-40 object-contain" /></a>
           <p className="mt-6 max-w-xs text-sm leading-7 text-[#faf6ee]/70">עוגיות, קינוחים ועוגות בעבודת יד. לרגע קטן לעצמכם, למתנה או לשולחן שרוצים לשמח.</p>
         </div>
 
