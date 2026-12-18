@@ -44,8 +44,10 @@ class DeliveryTest(unittest.TestCase):
             req = opening.call_args_list[-1].args[0]
             self.assertEqual(req.full_url,sender.DEST)
             self.assertEqual(req.get_method(),"POST")
+            self.assertIsNone(opening.call_args_list[0].args[0].get_header("User-agent"))
             self.assertEqual(dict((k.lower(),v) for k,v in req.header_items()),{
                 "authorization":"Bearer receiver-oidc-test","x-osher-run":str(RUN),
+                "user-agent":"Osher-Artifact-Delivery/1.0",
                 "x-osher-commit":SHA,"x-osher-site-id":str(ARTIFACT),"x-osher-site-url":URL,
             })
             api.assert_called_once_with(f"/repos/{sender.REPO}/actions/artifacts/{ARTIFACT}/zip","read-test")

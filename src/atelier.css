@@ -206,3 +206,142 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
   .atelier-faq { padding-block: 52px; } .atelier-faq-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A shared keyboard- and touch-accessible native appearance selector. */
+.atelier-appearance {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--atelier-wine);
+}
+.atelier-appearance select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.atelier-appearance:focus-within {
+  outline: 2px solid var(--atelier-wine);
+  outline-offset: 3px;
+}
+@media (max-width: 389px) {
+  .atelier-header > .atelier-container { gap: 8px; }
+  .atelier-header .atelier-header-order { width: 44px; flex: 0 0 44px; padding-inline: 0; }
+  .atelier-header .atelier-header-order span { display: none; }
+}
+
+/* Shared Osher dark chrome; the bakery light palette and product artwork stay unchanged. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: 220.909 39.286% 10.980%;
+  --foreground: 221.538 56.522% 95.490%;
+  --card: 218.571 33.333% 16.471%;
+  --card-foreground: 221.538 56.522% 95.490%;
+  --popover: 220 36.986% 14.314%;
+  --popover-foreground: 221.538 56.522% 95.490%;
+  --primary: 227.333 100% 82.353%;
+  --primary-foreground: 220.909 39.286% 10.980%;
+  --secondary: 218.571 33.333% 16.471%;
+  --secondary-foreground: 221.538 56.522% 95.490%;
+  --muted: 220 36.986% 14.314%;
+  --muted-foreground: 219.429 33.333% 79.412%;
+  --accent: 227.333 100% 82.353%;
+  --accent-foreground: 220.909 39.286% 10.980%;
+  --destructive: 3 72% 70%;
+  --destructive-foreground: 0 25% 11%;
+  --border: 219 23.256% 33.725%;
+  --input: 219.130 19.167% 47.059%;
+  --ring: 227.333 100% 82.353%;
+  --atelier-cream: #111827;
+  --atelier-ink: #edf1fa;
+  --atelier-wine: #a5b8ff;
+  --atelier-sage: #172032;
+  --atelier-muted: #b9c5dc;
+  --atelier-dark-line: #42506a;
+  --atelier-dark-line-strong: #61718f;
+  --atelier-dark-menu: #172032;
+  --atelier-order-accent: #f1bac7;
+  --atelier-dark-surface: #1c2638;
+  --atelier-dark-action: #71364c;
+}
+[data-theme="dark"] .atelier-header,
+[data-theme="dark"] #mobile-navigation {
+  color: var(--atelier-ink);
+  background-color: var(--atelier-cream);
+  border-color: var(--atelier-dark-line);
+}
+[data-theme="dark"] #mobile-navigation { background-color: var(--atelier-dark-menu); }
+[data-theme="dark"] .atelier-header-brandline { border-color: var(--atelier-dark-line); }
+[data-theme="dark"] .atelier-header-logo {
+  background: #faf6ee;
+  border-radius: 8px;
+  padding: 3px;
+}
+[data-theme="dark"] .atelier-header-tagline { color: var(--atelier-muted); }
+[data-theme="dark"] .atelier-header-order { color: var(--atelier-order-accent); border-color: var(--atelier-order-accent); }
+[data-theme="dark"] .atelier-header-menu,
+[data-theme="dark"] .atelier-header nav a:hover {
+  color: var(--atelier-wine);
+  border-color: var(--atelier-wine);
+}
+[data-theme="dark"] #mobile-navigation a { color: var(--atelier-ink); border-color: var(--atelier-dark-line); }
+[data-theme="dark"] .atelier-header-order:hover {
+  color: #fff;
+  border-color: var(--atelier-order-accent);
+  background-color: var(--atelier-dark-action);
+}
+[data-theme="dark"] .atelier-header-menu:hover {
+  color: var(--atelier-wine);
+  border-color: var(--atelier-dark-line-strong);
+  background-color: var(--atelier-dark-surface);
+}
+[data-theme="dark"] .atelier-button,
+[data-theme="dark"] .atelier-mobile-cta {
+  color: #fff;
+  background-color: var(--atelier-dark-action);
+  border-color: var(--atelier-order-accent);
+}
+[data-theme="dark"] .atelier-button:hover,
+[data-theme="dark"] .atelier-mobile-cta:hover { background-color: #85475e; }
+[data-theme="dark"] .atelier-button-light { color: #2b1a21; background-color: #f6d7da; }
+[data-theme="dark"] .atelier-button-light:hover { color: #2b1a21; background-color: #ffe9e9; }
+[data-theme="dark"] .atelier-seasonal-teaser:hover { color: #ffdcdf; border-color: currentColor; }
+[data-theme="dark"] :is(.atelier-header,.atelier-product-dialog) :is(a,button):focus-visible,
+[data-theme="dark"] .atelier-mobile-cta:focus-visible { outline: 2px solid var(--atelier-wine); outline-offset: 3px; }
+[data-theme="dark"] :is(.atelier-hero-description,.atelier-hero-footnote,.atelier-hanukkah-intro,.atelier-hanukkah-love,
+  .atelier-hanukkah-flavors p,.atelier-hanukkah-contact,.atelier-hanukkah-figure figcaption,.atelier-section-heading > p,
+  .atelier-collection p,.atelier-signature-copy > p:not(.atelier-eyebrow),.atelier-fruit-copy > p:not(.atelier-eyebrow),
+  .atelier-catalogue-intro,.atelier-catalogue-count,.atelier-product-category,.atelier-product-number,.atelier-catalogue-note,
+  .atelier-faq-items details p,.atelier-product-description) { color: var(--atelier-muted); }
+[data-theme="dark"] :is(.atelier-hero-footnote,.atelier-hanukkah,.atelier-hanukkah-flavors li,.atelier-collection-caption,
+  .atelier-taste-list span,.atelier-fruit-flavors li,.atelier-catalogue-toolbar,.atelier-filter,.atelier-catalogue-note,
+  .atelier-faq-items details,.atelier-faq-items details:first-child) { border-color: var(--atelier-dark-line); }
+[data-theme="dark"] .atelier-hanukkah { background: var(--atelier-dark-surface); }
+[data-theme="dark"] .atelier-fruit { background: var(--atelier-dark-menu); }
+[data-theme="dark"] .atelier-fruit-copy em { color: #c8d9ae; }
+[data-theme="dark"] .atelier-fruit-photo figcaption { color: #d2dcc9; }
+[data-theme="dark"] :is(.atelier-hero-small,.atelier-hanukkah-poster,.atelier-collection-photo,.atelier-product-photo,
+  .atelier-product-photo.is-original-crop,.atelier-dialog-photo,.atelier-dialog-photo.is-original-crop) {
+  background-color: var(--atelier-dark-surface);
+}
+[data-theme="dark"] .atelier-product-zoom {
+  background: var(--atelier-dark-menu);
+  color: var(--atelier-wine);
+}
+[data-theme="dark"] .atelier-filter.is-active { color: var(--atelier-cream); background: var(--atelier-wine); border-color: var(--atelier-wine); }
+[data-theme="dark"] .atelier-filter:hover:not(.is-active) { background: var(--atelier-dark-surface); }
+[data-theme="dark"] .atelier-product-dialog,
+[data-theme="dark"] .atelier-product-dialog > button { color: var(--atelier-ink); background-color: var(--atelier-dark-surface); }
+[data-theme="dark"] .atelier-ordering { background: #412532; }
+[data-theme="dark"] .atelier-footer { background: var(--atelier-cream); }
+@media (forced-colors: active) {
+  .atelier-appearance { color: ButtonText; border-color: ButtonText; }
+  .atelier-appearance:focus-within { outline-color: Highlight; }
+}

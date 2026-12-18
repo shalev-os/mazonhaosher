@@ -149,6 +149,7 @@ def main():
     with http_phase("GitHub signed URL"):
         headers["X-Osher-Site-Url"] = signed_url(repo, aid, credential)
     # Block redirects; do not send signed URLs or OIDC to any other origin.
+    headers["User-Agent"] = "Osher-Artifact-Delivery/1.0"
     req = urllib.request.Request(DEST, headers=headers, data=b"", method="POST")
     req.add_unredirected_header("Authorization", "Bearer " + oidc)
     with http_phase("Osher receiver"), OPENER.open(req, timeout=15) as f:
