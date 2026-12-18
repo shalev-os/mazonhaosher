@@ -59,6 +59,12 @@ for (const path of files) {
   }
 }
 
+const toolbar = readFileSync(join(root, 'src/components/TopToolbar.tsx'), 'utf8');
+const appearanceMenu = toolbar.match(/<nav id="mobile-navigation"[^>]*hidden=\{!menuOpen\}[^>]*>([\s\S]*?)<\/nav>/);
+if ((toolbar.match(/<AppearanceSelect\s*\/>/g) || []).length !== 1 || !appearanceMenu?.[1].includes('<AppearanceSelect />')) {
+  failures.push('The display selector must be mounted once inside the initially closed menu.');
+}
+
 // Appearance remains opt-in, survives restricted storage, and follows the device only when selected.
 if (normalizeAppearance(null) !== 'light' || normalizeAppearance('unknown') !== 'light' ||
     resolveAppearance('light', true) !== 'light' || resolveAppearance('dark', false) !== 'dark' ||
