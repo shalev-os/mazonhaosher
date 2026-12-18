@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 
+import { normalizeAppearance, resolveAppearance, storedAppearance } from '../src/appearance.ts';
+
 const root = process.cwd();
 const failures = [];
 const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.css', '.html', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
@@ -55,6 +57,15 @@ for (const path of files) {
       failures.push(`Unresolved local import in ${path.slice(root.length + 1)}: ${specifier}`);
     }
   }
+}
+
+// Appearance remains opt-in, survives restricted storage, and follows the device only when selected.
+if (normalizeAppearance(null) !== 'light' || normalizeAppearance('unknown') !== 'light' ||
+    resolveAppearance('light', true) !== 'light' || resolveAppearance('dark', false) !== 'dark' ||
+    resolveAppearance('system', false) !== 'light' || resolveAppearance('system', true) !== 'dark' ||
+    storedAppearance(() => 'dark') !== 'dark' || storedAppearance(() => 'system') !== 'system' ||
+    storedAppearance(() => { throw new Error('restricted storage'); }) !== 'light') {
+  failures.push('Appearance default, preference parsing, or system mode is incorrect.');
 }
 
 if (failures.length) {

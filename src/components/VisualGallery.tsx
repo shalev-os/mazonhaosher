@@ -46,7 +46,7 @@ function ProductTile({ product, index }: { product: Product; index: number }) {
             <div className="text-right md:py-10">
               <p className="atelier-eyebrow">{product.category}</p>
               <DialogTitle className="atelier-heading mt-3 text-3xl sm:text-4xl">{product.label}</DialogTitle>
-              <DialogDescription className="mt-5 text-base leading-8 text-[#655d56]">{product.description} כל הזמנה בתיאום מראש.</DialogDescription>
+              <DialogDescription className="atelier-product-description mt-5 text-base leading-8 text-[#655d56]">{product.description} כל הזמנה בתיאום מראש.</DialogDescription>
               <a href={`https://wa.me/972546791198?text=${message}`} target="_blank" rel="noopener noreferrer" className="atelier-button atelier-button-primary mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#632c40] px-5 text-sm font-semibold text-white transition hover:bg-[#4d2031] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#632c40]"><MessageCircle size={19} aria-hidden="true" />לפרטים על {product.label}<ArrowUpLeft size={18} aria-hidden="true" /></a>
             </div>
           </div>
