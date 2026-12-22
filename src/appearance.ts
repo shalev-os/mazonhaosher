@@ -3,7 +3,7 @@ export const APPEARANCE_KEY = "mazonhaosher-appearance-v1";
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 export function normalizeAppearance(value: unknown): Appearance {
-  return value === "dark" || value === "system" ? value : "light";
+  return value === "dark" || value === "light" ? value : "system";
 }
 
 export function resolveAppearance(value: Appearance, systemDark: boolean): "light" | "dark" {
@@ -14,7 +14,7 @@ export function storedAppearance(read = () => window.localStorage.getItem(APPEAR
   try {
     return normalizeAppearance(read());
   } catch {
-    return "light";
+    return "system";
   }
 }
 
