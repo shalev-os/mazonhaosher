@@ -74,12 +74,12 @@ for (const entry of [
   '--atelier-order-accent: #f1bac7', '--atelier-dark-action: #71364c',
 ]) if (!palette.includes(entry + ';')) failures.push('Unexpected dark appearance token: ' + entry);
 
-// Appearance remains opt-in, survives restricted storage, and follows the device only when selected.
-if (normalizeAppearance(null) !== 'light' || normalizeAppearance('unknown') !== 'light' ||
+// Appearance defaults to system, survives restricted storage, and honors explicit light/dark.
+if (normalizeAppearance(null) !== 'system' || normalizeAppearance('unknown') !== 'system' ||
     resolveAppearance('light', true) !== 'light' || resolveAppearance('dark', false) !== 'dark' ||
     resolveAppearance('system', false) !== 'light' || resolveAppearance('system', true) !== 'dark' ||
     storedAppearance(() => 'dark') !== 'dark' || storedAppearance(() => 'system') !== 'system' ||
-    storedAppearance(() => { throw new Error('restricted storage'); }) !== 'light') {
+    storedAppearance(() => { throw new Error('restricted storage'); }) !== 'system') {
   failures.push('Appearance default, preference parsing, or system mode is incorrect.');
 }
 
@@ -104,6 +104,9 @@ try {
     ['light', true, 'light', '#faf6ee'],
     ['system', true, 'dark', '#24191d'],
     ['system', false, 'light', '#faf6ee'],
+    [null, true, 'dark', '#24191d'],
+    [null, false, 'light', '#faf6ee'],
+    ['unknown', true, 'dark', '#24191d'],
   ]) {
     systemDark = system;
     if (bootstrap) {
@@ -118,7 +121,7 @@ try {
         failures.push('Incorrect early browser theme for ' + preference + '/' + system);
       }
     } else failures.push('Missing early browser theme bootstrap.');
-    applyAppearance(preference);
+    applyAppearance(normalizeAppearance(preference));
     if (appearanceDataset.theme !== theme ||
         appliedTheme['meta[name="color-scheme"]content'] !== theme ||
         appliedTheme['meta[name="theme-color"]content'] !== color) {
